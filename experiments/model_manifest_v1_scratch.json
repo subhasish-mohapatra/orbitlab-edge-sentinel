@@ -1,0 +1,36 @@
+{
+  "model_name": "CompactFloodUNet",
+  "timestamp_utc": "2027-01-01T07:57:40Z",
+  "required_bands": [
+    "blue",
+    "green",
+    "red",
+    "nir"
+  ],
+  "tile_size": 256,
+  "flood_prob_threshold": 0.5,
+  "sigmoid_embedded": true,
+  "normalization": "src.adapters.normalizer.normalize_frame_chw (p2-p98 per-band)",
+  "onnx_path": "models/flood_unet_mobilenet.onnx",
+  "size_bytes": 5122533,
+  "size_mb": 4.8852,
+  "sha256": "a5cfbcad65bed5c4c2c63f0ae01a550eb0d17dca87466ad99ad4811aa1284f19",
+  "ir_version": 8,
+  "opset_version": 17,
+  "max_abs_diff": 1.7881393432617188e-06,
+  "param_count": 1281217,
+  "eval_summary": {
+    "val": {
+      "water_iou": 0.6362090610352953,
+      "water_f1": 0.7776623124587028
+    },
+    "test": {
+      "water_iou": 0.6418471566237656,
+      "water_f1": 0.781859814458779
+    },
+    "bolivia": {
+      "water_iou": 0.5367280365289266,
+      "water_f1": 0.6985335384929362
+    }
+  }
+}

@@ -1,0 +1,37 @@
+OrbitLab Edge Sentinel
+Copyright 2027 Subhasish Mohapatra
+
+This product includes original software licensed under the Apache License,
+Version 2.0 (see LICENSE).
+
+================================================================================
+THIRD-PARTY NOTICES AND ATTRIBUTION (Apache License 2.0, Section 4(d))
+================================================================================
+
+1. Upstream Reference Interface (Excluded from Author Copyright Claim)
+   - Component: aicube_image_loader.py
+   - Origin: TakeMe2Space (OrbitLab / tm2space/aicube-base)
+   - Notice: This upstream satellite image discovery and metadata interface is
+     retained unmodified for reference container compatibility and integration
+     testing. It is NOT covered by the author's Apache-2.0 copyright claim above
+     and remains subject to its upstream terms from TakeMe2Space.
+
+2. Training & Evaluation Dataset
+   - Component: Sen1Floods11 v1.1 Hand-Labeled Dataset
+   - Origin: Bonafilia et al. / Cloud to Street
+   - License: Creative Commons Attribution 4.0 International (CC-BY-4.0)
+   - Usage: Used to train and evaluate the flood segmentation models exported to
+     models/flood_unet_mobilenet.onnx and documented in experiments/.
+
+3. Pretrained Encoder Initialization
+   - Component: torchvision MobileNetV2 ImageNet weights
+   - Origin: PyTorch contributors
+   - License: BSD-3-Clause
+   - Usage: Used to initialize the MobileNetV2 encoder backbone adapted to
+     4-band (Blue, Green, Red, NIR) optical input in training/model.py.
+
+4. Runtime Dependencies
+   - onnxruntime — Microsoft Corporation (MIT License)
+   - numpy — NumPy Developers (BSD-3-Clause License)
+   - rasterio — Mapbox & Rasterio contributors (BSD-3-Clause License)
+   - PyYAML — Kirill Simonov & PyYAML contributors (MIT License)

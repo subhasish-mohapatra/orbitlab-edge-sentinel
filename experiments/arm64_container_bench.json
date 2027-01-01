@@ -1,0 +1,343 @@
+{
+  "timestamp_utc": "2027-01-01T18:34:10Z",
+  "container_image": "orbitlab-edge-sentinel:dev",
+  "container_uname_m": "aarch64",
+  "pinned_model_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+  "real_chips": [
+    {
+      "chip_id": "Mekong_1443339",
+      "split": "test",
+      "bbox": [
+        105.8775953430087,
+        12.280329260027507,
+        105.92358908555562,
+        12.326323002574426
+      ],
+      "npy_bytes": 2097280,
+      "raw_payload_bytes": 2097152
+    },
+    {
+      "chip_id": "India_399883",
+      "split": "test",
+      "bbox": [
+        93.32130362769966,
+        26.67637067721331,
+        93.36729737024659,
+        26.72236441976023
+      ],
+      "npy_bytes": 2097280,
+      "raw_payload_bytes": 2097152
+    },
+    {
+      "chip_id": "Bolivia_129334",
+      "split": "bolivia",
+      "bbox": [
+        -65.21912693153185,
+        -14.442035159732722,
+        -65.17313318898492,
+        -14.396041417185803
+      ],
+      "npy_bytes": 2097280,
+      "raw_payload_bytes": 2097152
+    },
+    {
+      "chip_id": "Bolivia_314919",
+      "split": "bolivia",
+      "bbox": [
+        -65.12713944643801,
+        -14.350047674638883,
+        -65.08114570389108,
+        -14.304053932091964
+      ],
+      "npy_bytes": 2097280,
+      "raw_payload_bytes": 2097152
+    }
+  ],
+  "chaos_frames": [
+    {
+      "file": "chaos_01_cloudy.npy",
+      "expected": "rejected_gatekeeper_cloud"
+    },
+    {
+      "file": "chaos_02_blurred_flat.npy",
+      "expected": "rejected_gatekeeper_blur"
+    },
+    {
+      "file": "chaos_03_corrupt_zero_byte.npy",
+      "expected": "skipped_layer1_corrupt"
+    }
+  ],
+  "run1_cold_pass": {
+    "exec": {
+      "returncode": 0,
+      "host_wall_sec": 110.751,
+      "stderr_tail": [
+        "WARNING: The requested image's platform (linux/arm64) does not match the detected host platform (linux/amd64/v3) and no specific platform was requested"
+      ]
+    },
+    "telemetry_summary": {
+      "aborted_weight_corruption": false,
+      "alerts_emitted": 4,
+      "budget_exhausted": false,
+      "downlink_reduction_pct": 99.8328,
+      "execution_provider": "CPUExecutionProvider",
+      "frames_errored": 0,
+      "frames_inferred": 4,
+      "frames_rejected_gatekeeper": 2,
+      "frames_seen": 6,
+      "frames_skipped_checkpoint": 0,
+      "frames_watchdog_failed": 0,
+      "mode": "local",
+      "peak_ram_mb": 247.55078125,
+      "total_inference_ms": 50259.66322900058,
+      "total_output_bytes": 21038,
+      "total_raw_bytes": 12583680,
+      "wall_clock_elapsed_sec": 105.86062262600171
+    },
+    "checkpoint_entries": [
+      {
+        "frame_id": "Bolivia_129334",
+        "latency_ms": 12489.445249004348,
+        "model_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+        "output_bytes": 6539,
+        "status": "alert",
+        "timestamp_utc": "2027-01-01T18:32:41Z"
+      },
+      {
+        "frame_id": "Bolivia_314919",
+        "latency_ms": 12308.890954998787,
+        "model_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+        "output_bytes": 6556,
+        "status": "alert",
+        "timestamp_utc": "2027-01-01T18:33:06Z"
+      },
+      {
+        "frame_id": "India_399883",
+        "latency_ms": 12840.554672999133,
+        "model_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+        "output_bytes": 6371,
+        "status": "alert",
+        "timestamp_utc": "2027-01-01T18:33:33Z"
+      },
+      {
+        "frame_id": "Mekong_1443339",
+        "latency_ms": 12620.772351998312,
+        "model_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+        "output_bytes": 1572,
+        "status": "alert",
+        "timestamp_utc": "2027-01-01T18:33:59Z"
+      },
+      {
+        "frame_id": "chaos_01_cloudy",
+        "latency_ms": 0.0,
+        "model_sha256": "",
+        "output_bytes": 0,
+        "status": "rejected_gatekeeper",
+        "timestamp_utc": "2027-01-01T18:34:00Z"
+      },
+      {
+        "frame_id": "chaos_02_blurred_flat",
+        "latency_ms": 0.0,
+        "model_sha256": "",
+        "output_bytes": 0,
+        "status": "rejected_gatekeeper",
+        "timestamp_utc": "2027-01-01T18:34:00Z"
+      }
+    ],
+    "alerts": [
+      {
+        "filename": "Bolivia_129334_cc1623ec_alert.geojson",
+        "frame_id": "Bolivia_129334",
+        "aoi_name": "bolivia_Bolivia_129334",
+        "flood_fraction": 0.3978691101074219,
+        "alert_bytes": 6539,
+        "raw_4band_uint16_bytes": 2097152,
+        "compression_ratio_vs_uint16": 320.71,
+        "bandwidth_reduction_pct": 99.6882,
+        "payload_sha256_verified": true,
+        "payload_sha256": "3e1fcb7f9059d79b10865b89b618a9a13d2a10320d84dc4b850a6d02074a0b74",
+        "feature_count": 16,
+        "spectral_enrichment": {
+          "enabled": true,
+          "indices": {
+            "mndwi": {
+              "missing_bands": [
+                "swir"
+              ],
+              "status": "skipped_missing_bands"
+            },
+            "ndvi": {
+              "mean_surrounding_land": 0.253907,
+              "status": "ok",
+              "vegetated_adjacent_fraction": 0.50127
+            },
+            "ndwi": {
+              "mean_in_flood": 0.350338,
+              "positive_water_agreement_fraction": 0.963969,
+              "status": "ok"
+            },
+            "turbidity_red_green": {
+              "mean_in_flood": 0.644898,
+              "status": "ok"
+            }
+          },
+          "radiometric_reconstructed": true
+        }
+      },
+      {
+        "filename": "Bolivia_314919_6d437729_alert.geojson",
+        "frame_id": "Bolivia_314919",
+        "aoi_name": "bolivia_Bolivia_314919",
+        "flood_fraction": 0.1751251220703125,
+        "alert_bytes": 6556,
+        "raw_4band_uint16_bytes": 2097152,
+        "compression_ratio_vs_uint16": 319.88,
+        "bandwidth_reduction_pct": 99.6874,
+        "payload_sha256_verified": true,
+        "payload_sha256": "843663cea559c0896583bd0bd57df9e61876ac60d18e9aff04dc8e7052558589",
+        "feature_count": 16,
+        "spectral_enrichment": {
+          "enabled": true,
+          "indices": {
+            "mndwi": {
+              "missing_bands": [
+                "swir"
+              ],
+              "status": "skipped_missing_bands"
+            },
+            "ndvi": {
+              "mean_surrounding_land": 0.267185,
+              "status": "ok",
+              "vegetated_adjacent_fraction": 0.471887
+            },
+            "ndwi": {
+              "mean_in_flood": 0.26717,
+              "positive_water_agreement_fraction": 0.71835,
+              "status": "ok"
+            },
+            "turbidity_red_green": {
+              "mean_in_flood": 0.748806,
+              "status": "ok"
+            }
+          },
+          "radiometric_reconstructed": true
+        }
+      },
+      {
+        "filename": "India_399883_7b0811be_alert.geojson",
+        "frame_id": "India_399883",
+        "aoi_name": "test_India_399883",
+        "flood_fraction": 0.5063629150390625,
+        "alert_bytes": 6371,
+        "raw_4band_uint16_bytes": 2097152,
+        "compression_ratio_vs_uint16": 329.17,
+        "bandwidth_reduction_pct": 99.6962,
+        "payload_sha256_verified": true,
+        "payload_sha256": "79df65f84b7d55b4d30a8602ec598a35e68fabd75cc8e8783a410ddb5299711c",
+        "feature_count": 16,
+        "spectral_enrichment": {
+          "enabled": true,
+          "indices": {
+            "mndwi": {
+              "missing_bands": [
+                "swir"
+              ],
+              "status": "skipped_missing_bands"
+            },
+            "ndvi": {
+              "mean_surrounding_land": 0.279602,
+              "status": "ok",
+              "vegetated_adjacent_fraction": 0.617407
+            },
+            "ndwi": {
+              "mean_in_flood": 0.184514,
+              "positive_water_agreement_fraction": 0.990026,
+              "status": "ok"
+            },
+            "turbidity_red_green": {
+              "mean_in_flood": 0.940671,
+              "status": "ok"
+            }
+          },
+          "radiometric_reconstructed": true
+        }
+      },
+      {
+        "filename": "Mekong_1443339_57029578_alert.geojson",
+        "frame_id": "Mekong_1443339",
+        "aoi_name": "test_Mekong_1443339",
+        "flood_fraction": 0.73101806640625,
+        "alert_bytes": 1572,
+        "raw_4band_uint16_bytes": 2097152,
+        "compression_ratio_vs_uint16": 1334.07,
+        "bandwidth_reduction_pct": 99.925,
+        "payload_sha256_verified": true,
+        "payload_sha256": "dd07f933e66a017fcd532edaba7cbaf09b98fc9f8a7d77faee15bb2b11201cc7",
+        "feature_count": 2,
+        "spectral_enrichment": {
+          "enabled": true,
+          "indices": {
+            "mndwi": {
+              "missing_bands": [
+                "swir"
+              ],
+              "status": "skipped_missing_bands"
+            },
+            "ndvi": {
+              "mean_surrounding_land": 0.442343,
+              "status": "ok",
+              "vegetated_adjacent_fraction": 0.82047
+            },
+            "ndwi": {
+              "mean_in_flood": 0.224112,
+              "positive_water_agreement_fraction": 0.933565,
+              "status": "ok"
+            },
+            "turbidity_red_green": {
+              "mean_in_flood": 1.048926,
+              "status": "ok"
+            }
+          },
+          "radiometric_reconstructed": true
+        }
+      }
+    ],
+    "aggregate_compression_vs_4band_uint16": {
+      "alert_count": 4,
+      "total_raw_uint16_bytes": 8388608,
+      "total_alert_bytes": 21038,
+      "compression_ratio": 398.74,
+      "bandwidth_reduction_pct": 99.7492
+    }
+  },
+  "run2_checkpoint_resume": {
+    "exec": {
+      "returncode": 0,
+      "host_wall_sec": 6.149,
+      "stderr_tail": [
+        "WARNING: The requested image's platform (linux/arm64) does not match the detected host platform (linux/amd64/v3) and no specific platform was requested"
+      ]
+    },
+    "telemetry_summary": {
+      "aborted_weight_corruption": false,
+      "alerts_emitted": 0,
+      "budget_exhausted": false,
+      "downlink_reduction_pct": 0.0,
+      "execution_provider": "CPUExecutionProvider",
+      "frames_errored": 0,
+      "frames_inferred": 0,
+      "frames_rejected_gatekeeper": 0,
+      "frames_seen": 6,
+      "frames_skipped_checkpoint": 6,
+      "frames_watchdog_failed": 0,
+      "mode": "local",
+      "peak_ram_mb": 176.55859375,
+      "total_inference_ms": 0.0,
+      "total_output_bytes": 0,
+      "total_raw_bytes": 0,
+      "wall_clock_elapsed_sec": 1.0656445720014744
+    },
+    "checkpoint_line_count": 6
+  },
+  "sample_alert_copied_to": "experiments/sample_real_alert.geojson"
+}

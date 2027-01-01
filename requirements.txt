@@ -1,0 +1,5 @@
+# Flight runtime dependencies for tm2space/aicube-base:latest (linux/arm64, Python 3.10.12).
+# Pre-installed in base image (do not override): PyYAML 6.0.3, numpy 2.2.6, rasterio 1.4.4, cv2 4.12.0.
+# Pin onnxruntime==1.19.2 for Python 3.10 + NumPy 2.x support without downgrading NumPy < 2.0
+# (newer onnxruntime>=1.24 wheels dropped Python 3.10 support).
+onnxruntime==1.19.2

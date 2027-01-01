@@ -1,0 +1,38 @@
+runtime:
+  mode: "orbitlab"  # "orbitlab" or "local"
+  wall_clock_budget_sec: 1080
+  tile_size: 256
+  max_memory_mb: 2048
+
+input:
+  required_bands:
+    - "blue"
+    - "green"
+    - "red"
+    - "nir"
+  local_data_dir: "data/sample"
+  output_dir: "results"
+
+gatekeeper:
+  min_sharpness_laplacian: 25.0
+  max_cloud_fraction: 0.85
+  max_bright_pixel_fraction: 0.85
+
+inference:
+  model_path: "models/flood_unet_mobilenet.onnx"
+  expected_sha256: ""
+  use_gpu: true
+  flood_prob_threshold: 0.5
+  alert_area_fraction_threshold: 0.05
+
+watchdog:
+  enable_double_check_on_alert: true
+  max_double_check_diff: 0.02
+
+enrichment:
+  enabled: true
+  enabled_indices:
+    - "ndwi"
+    - "ndvi"
+    - "turbidity_red_green"
+    - "mndwi"

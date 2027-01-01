@@ -1,0 +1,169 @@
+{
+  "timestamp_utc": "2027-01-01T17:17:31Z",
+  "model": {
+    "model_name": "MobileNetV2FloodUNet",
+    "onnx_path": "models/flood_unet_mobilenet.onnx",
+    "size_bytes": 7924117,
+    "size_mb": 7.557,
+    "sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+    "synthetic_corruptions_in_training": false,
+    "execution_provider": "CPUExecutionProvider"
+  },
+  "benchmark_a_sensor_vulnerability": {
+    "seed": 42,
+    "synthetic_corruptions_in_training": false,
+    "zero_train_eval_overlap_verified": true,
+    "tier_definitions": {
+      "clean_s2": "Raw 4-band Sentinel-2 chips -> Layer 1 -> Layer 2 -> Layer 3",
+      "moderate_unseen_cubesat": "Before Layer 1: 2x bilinear MTF softening (alpha=0.35), band drift [0.85, 1.15], pushbroom column striping +/-2.5%, Poisson shot (scale=0.25 e-/DN) + Gaussian read noise (std=30 DN)",
+      "severe_unseen_cubesat": "Before Layer 1: 1D 5px motion blur, band drift [0.70, 1.30], pushbroom striping +/-6% + 2 dead/hot sensor columns, Poisson shot (scale=0.05 e-/DN) + read noise (std=80 DN)"
+    },
+    "splits": {
+      "test": {
+        "clean_s2": {
+          "chip_count": 90,
+          "water_iou": 0.71634928576825,
+          "water_f1": 0.8347360198860769,
+          "precision": 0.8933436379094036,
+          "recall": 0.7833448488582484,
+          "mean_latency_ms": 62.38219284431479,
+          "gatekeeper_rejected_count": 4,
+          "gatekeeper_reject_reasons": {
+            "motion_blur_or_flat_frame": 4
+          },
+          "predicted_flood_alert_chip_count": 43,
+          "mean_ndwi_positive_water_agreement_fraction": 0.5264595000000001,
+          "valid_pixels": 20517367,
+          "tp": 2010142,
+          "fp": 239991,
+          "fn": 555959
+        },
+        "moderate_unseen_cubesat": {
+          "chip_count": 90,
+          "water_iou": 0.3448661440551128,
+          "water_f1": 0.5128631508489817,
+          "precision": 0.8266752979347352,
+          "recall": 0.37174569512267835,
+          "mean_latency_ms": 89.78414821055291,
+          "gatekeeper_rejected_count": 5,
+          "gatekeeper_reject_reasons": {
+            "motion_blur_or_flat_frame": 5
+          },
+          "predicted_flood_alert_chip_count": 28,
+          "mean_ndwi_positive_water_agreement_fraction": 0.6248775714285715,
+          "valid_pixels": 20517367,
+          "tp": 953937,
+          "fp": 200007,
+          "fn": 1612164
+        },
+        "severe_unseen_cubesat": {
+          "chip_count": 90,
+          "water_iou": 0.2097680973171403,
+          "water_f1": 0.3467905919859113,
+          "precision": 0.6997040510234015,
+          "recall": 0.2305213239852991,
+          "mean_latency_ms": 65.80848364424634,
+          "gatekeeper_rejected_count": 2,
+          "gatekeeper_reject_reasons": {
+            "motion_blur_or_flat_frame": 2
+          },
+          "predicted_flood_alert_chip_count": 20,
+          "mean_ndwi_positive_water_agreement_fraction": 0.5818467500000001,
+          "valid_pixels": 20517367,
+          "tp": 591541,
+          "fp": 253875,
+          "fn": 1974560
+        }
+      },
+      "bolivia": {
+        "clean_s2": {
+          "chip_count": 15,
+          "water_iou": 0.558200163351511,
+          "water_f1": 0.7164678537202641,
+          "precision": 0.9002727696094738,
+          "recall": 0.5949910302859756,
+          "mean_latency_ms": 60.55673060036497,
+          "gatekeeper_rejected_count": 0,
+          "gatekeeper_reject_reasons": {},
+          "predicted_flood_alert_chip_count": 10,
+          "mean_ndwi_positive_water_agreement_fraction": 0.5369165,
+          "valid_pixels": 2867815,
+          "tp": 270640,
+          "fp": 29980,
+          "fn": 184224
+        },
+        "moderate_unseen_cubesat": {
+          "chip_count": 15,
+          "water_iou": 0.6218592355904208,
+          "water_f1": 0.7668473588141446,
+          "precision": 0.803552673418063,
+          "recall": 0.733348869112526,
+          "mean_latency_ms": 57.57478559971787,
+          "gatekeeper_rejected_count": 0,
+          "gatekeeper_reject_reasons": {},
+          "predicted_flood_alert_chip_count": 11,
+          "mean_ndwi_positive_water_agreement_fraction": 0.5597586363636364,
+          "valid_pixels": 2867815,
+          "tp": 333574,
+          "fp": 81550,
+          "fn": 121290
+        },
+        "severe_unseen_cubesat": {
+          "chip_count": 15,
+          "water_iou": 0.5580968985801489,
+          "water_f1": 0.7163827860625707,
+          "precision": 0.8105817020685825,
+          "recall": 0.6417984276618945,
+          "mean_latency_ms": 60.72658833242409,
+          "gatekeeper_rejected_count": 0,
+          "gatekeeper_reject_reasons": {},
+          "predicted_flood_alert_chip_count": 10,
+          "mean_ndwi_positive_water_agreement_fraction": 0.5929511000000001,
+          "valid_pixels": 2867815,
+          "tp": 291931,
+          "fp": 68219,
+          "fn": 162933
+        }
+      }
+    }
+  },
+  "benchmark_b_radiation_seu_defense": {
+    "b1_disk_weight_1bit_flip": {
+      "bit_flip_byte_offset": 3962058,
+      "bit_mask": "0x01",
+      "expected_sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+      "corrupted_sha256": "3634449b763cbedf701169f5d05eef3c47fd005442fc19ca30b21bd388ea10dd",
+      "aborted_weight_corruption": true,
+      "frames_inferred": 0,
+      "frames_watchdog_failed": 0,
+      "alerts_emitted": 0,
+      "alert_files_on_disk": 0
+    },
+    "b2_mid_gpu_transient_seu": {
+      "faults_injected": 30,
+      "faults_caught": 30,
+      "corrupted_alerts_emitted": 0,
+      "catch_rate_pct": 100.0,
+      "per_fault_class": {
+        "nan_pixel": {
+          "trials": 10,
+          "caught": 10,
+          "corrupted_alerts_emitted": 0,
+          "catch_rate_pct": 100.0
+        },
+        "out_of_range_spike": {
+          "trials": 10,
+          "caught": 10,
+          "corrupted_alerts_emitted": 0,
+          "catch_rate_pct": 100.0
+        },
+        "silent_in_range_patch_flip": {
+          "trials": 10,
+          "caught": 10,
+          "corrupted_alerts_emitted": 0,
+          "catch_rate_pct": 100.0
+        }
+      }
+    }
+  }
+}

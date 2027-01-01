@@ -1,0 +1,45 @@
+{
+  "model_name": "MobileNetV2FloodUNet",
+  "arch": "mobilenetv2",
+  "normalization_order": "full_frame_before_crop",
+  "synthetic_corruptions_in_training": false,
+  "timestamp_utc": "2027-01-01T14:16:56Z",
+  "required_bands": [
+    "blue",
+    "green",
+    "red",
+    "nir"
+  ],
+  "tile_size": 256,
+  "flood_prob_threshold": 0.5,
+  "sigmoid_embedded": true,
+  "normalization": "src.adapters.normalizer.normalize_frame_chw (p2-p98 per-band)",
+  "onnx_path": "models/flood_unet_mobilenet.onnx",
+  "size_bytes": 7924117,
+  "size_mb": 7.557,
+  "sha256": "64d25705cbff3053e8600a9ed7194f049e8afa8e752da7b42fee67fa58923dc2",
+  "ir_version": 8,
+  "opset_version": 17,
+  "max_abs_diff": 9.47713851928711e-06,
+  "param_count": 1985217,
+  "eval_summary": {
+    "val": {
+      "water_iou": 0.7090042934300397,
+      "water_f1": 0.829727925384014,
+      "precision": 0.8639008918322637,
+      "recall": 0.7981556172782953
+    },
+    "test": {
+      "water_iou": 0.7163810444550439,
+      "water_f1": 0.8347575810970309,
+      "precision": 0.8929231091645976,
+      "recall": 0.7837064870010962
+    },
+    "bolivia": {
+      "water_iou": 0.5583567145009968,
+      "water_f1": 0.7165967962345371,
+      "precision": 0.8996442557771068,
+      "recall": 0.5954439129058355
+    }
+  }
+}
